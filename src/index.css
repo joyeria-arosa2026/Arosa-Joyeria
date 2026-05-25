@@ -1,26 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import 'tailwindcss';
 
-:root {
-  --color-primary: #ffffff;
-  --color-background: #fdfbf7;      /* Soft beige feeling */
-  --color-text: #2c2c2c;            /* Dark grey */
-  --color-text-light: #6a6a6a;
-  --color-accent: #c5a059;          /* Gold accent */
-  --color-accent-hover: #b08d4f;
-  --color-border: #e8e4db;
-  --color-floral: #f8ebeb;          /* Soft floral touch */
-
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 2rem;
-  --spacing-lg: 4rem;
-  --spacing-xl: 6rem;
+@theme inline {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
   
-  --border-radius: 8px;
-  --transition: all 0.3s ease;
+  --color-background: #faf9f7;
+  --color-foreground: #0a0a0a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+  --color-primary: #0a0a0a;
+  --color-primary-foreground: #faf9f7;
+  --color-secondary: #f5f3f0;
+  --color-secondary-foreground: #0a0a0a;
+  --color-muted: #f5f3f0;
+  --color-muted-foreground: #6b6b6b;
+  --color-accent: #c9a962;
+  --color-accent-foreground: #0a0a0a;
+  --color-border: #e8e4db;
+  --color-input: #e8e4db;
+  --color-ring: #c9a962;
+  
+  --radius: 0.5rem;
+}
+
+/* Dark mode overrides for dark sections */
+.dark-section {
+  --color-background: #0a0a0a;
+  --color-foreground: #faf9f7;
+  --color-card: #141414;
+  --color-card-foreground: #faf9f7;
+  --color-primary: #faf9f7;
+  --color-primary-foreground: #0a0a0a;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #2a2a2a;
 }
 
 * {
@@ -29,34 +42,29 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
-  color: var(--color-text);
+  color: var(--color-foreground);
   background-color: var(--color-background);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: 400;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: var(--transition);
-}
-
-a:hover {
-  color: var(--color-accent);
-}
-
-ul {
-  list-style: none;
 }
 
 img {
@@ -70,56 +78,32 @@ button {
   cursor: pointer;
   border: none;
   background: none;
-  transition: var(--transition);
 }
 
-.btn-primary {
-  background-color: var(--color-text);
-  color: var(--color-primary);
-  padding: 0.8rem 2rem;
-  border-radius: 0;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+ul {
+  list-style: none;
 }
 
-.btn-primary:hover {
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+/* Selection color */
+::selection {
   background-color: var(--color-accent);
-  color: var(--color-primary);
-}
-
-.btn-outline {
-  border: 1px solid var(--color-text);
-  color: var(--color-text);
-  padding: 0.8rem 2rem;
-  background: transparent;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.btn-outline:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-sm);
-}
-
-/* Utilities */
-.text-center { text-align: center; }
-.mb-xs { margin-bottom: var(--spacing-xs); }
-.mb-sm { margin-bottom: var(--spacing-sm); }
-.mb-md { margin-bottom: var(--spacing-md); }
-.mb-lg { margin-bottom: var(--spacing-lg); }
-
-.opacity-0 { opacity: 0; }
-.opacity-100 { opacity: 1; }
-.fadeIn { animation: fadeIn 0.8s ease forwards; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  color: var(--color-background);
 }
