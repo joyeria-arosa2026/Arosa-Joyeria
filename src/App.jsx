@@ -11,9 +11,9 @@ import ReturnPolicy from './pages/ReturnPolicy'
 
 function App() {
   return (
-    <div className="app-container">
+    <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="main-content">
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<Product />} />
@@ -21,6 +21,9 @@ function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/shipping-policy" element={<ShippingPolicy />} />
           <Route path="/return-policy" element={<ReturnPolicy />} />
+          <Route path="/catalogo" element={<Home />} />
+          <Route path="/colecciones" element={<Home />} />
+          <Route path="/contacto" element={<About />} />
         </Routes>
       </main>
       <Footer />
